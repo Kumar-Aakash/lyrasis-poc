@@ -1,0 +1,86 @@
+<%#
+  DSpace Linking section (spec A1-2 v0.8). Rendered inside the host record's edit form,
+  so the hidden dspace_linking[links][...] inputs are posted with Save.
+  Accessibility: WCAG 2.2 AA target. Every drag action has a keyboard path ("Link to"
+  select on each result). All visible strings come from locales/en.yml.
+%>
+<% prefix = AppConfig[:frontend_proxy_prefix].to_s.sub(%r{/*\z}, '/') %>
+<% dname = config['display_name'] %>
+<% i18n = I18n.t('plugins.dspace_linking.js', name: dname) %>
+<section id="<%= section_id %>" class="subrecord-form-dummy dl-section"
+         aria-labelledby="<%= section_id %>_heading"
+         data-dl-section
+         data-search-url="<%= prefix %>plugins/dspace_linking/search"
+         data-collections-url="<%= prefix %>plugins/dspace_linking/collections"
+         data-debounce-ms="<%= config['debounce_ms'].to_i %>"
+         data-i18n="<%= i18n.to_json %>">
+  <h3 id="<%= section_id %>_heading" class="subrecord-form-heading dl-heading">
+    <%= t('plugins.dspace_linking.section_title', name: dname) %>
+  </h3>
+  <div class="subrecord-form-container dl-body">
+    <p class="dl-intro"><%= t('plugins.dspace_linking.intro', name: dname) %></p>
+    <div class="dl-grid">
+      <div class="dl-panel dl-links" role="group" aria-labelledby="<%= section_id %>_links_heading">
+        <h4 id="<%= section_id %>_links_heading" class="dl-panel-title"><%= t('plugins.dspace_linking.new_links') %></h4>
+        <% if children.empty? %>
+          <p class="dl-empty"><%= t('plugins.dspace_linking.no_children') %></p>
+        <% else %>
+          <ul class="dl-rows">
+            <% children.each_with_index do |child, i| %>
+              <% row_id = "#{section_id}_row_#{i}" %>
+              <% label = [child['title'].to_s, (child['dates'] || []).map { |d| d['expression'] }.compact.first].compact.join(', ') %>
+              <li class="dl-row" data-dl-row data-as-ref="<%= child['uri'] %>" data-label="<%= label %>">
+                <label for="<%= row_id %>_input" class="dl-row-label">
+                  <span class="dl-row-title"><%= label %></span>
+                  <% if child['has_digital_instance'] %>
+                    <span class="dl-badge"><%= t('plugins.dspace_linking.has_digital_object') %></span>
+                  <% end %>
+                </label>
+                <div class="dl-drop" data-dl-drop>
+                  <div class="dl-token" data-dl-token hidden>
+                    <span class="dl-token-text" data-dl-token-text></span>
+                    <button type="button" class="dl-clear" data-dl-clear
+                            aria-label="<%= t('plugins.dspace_linking.clear_for', title: child['title']) %>">
+                      <span aria-hidden="true">&times;</span>
+                    </button>
+                  </div>
+                  <input type="text" id="<%= row_id %>_input" class="form-control dl-input" data-dl-input
+                         role="combobox" aria-autocomplete="list" aria-expanded="false"
+                         aria-controls="<%= row_id %>_list" autocomplete="off"
+                         aria-describedby="<%= section_id %>_hint"
+                         placeholder="<%= t('plugins.dspace_linking.placeholder') %>">
+                  <ul id="<%= row_id %>_list" class="dl-listbox" role="listbox" data-dl-list hidden
+                      aria-label="<%= t('plugins.dspace_linking.results_for', title: child['title']) %>"></ul>
+                  <input type="hidden" name="dspace_linking[links][<%= child['uri'] %>]" value="" data-dl-value>
+                </div>
+              </li>
+            <% end %>
+          </ul>
+          <p id="<%= section_id %>_hint" class="dl-hint"><%= t('plugins.dspace_linking.hint') %></p>
+        <% end %>
+      </div>
+
+      <% unless children.empty? %>
+      <div class="dl-panel dl-search" role="search" aria-labelledby="<%= section_id %>_search_heading">
+        <h4 id="<%= section_id %>_search_heading" class="dl-panel-title"><%= t('plugins.dspace_linking.search_title', name: dname) %></h4>
+        <div class="form-group">
+          <label for="<%= section_id %>_collection"><%= t('plugins.dspace_linking.collection') %>
+            <span class="dl-required" aria-hidden="true">*</span></label>
+          <select id="<%= section_id %>_collection" class="form-control" data-dl-collection aria-required="true"
+                  aria-describedby="<%= section_id %>_collection_error">
+            <option value=""><%= t('plugins.dspace_linking.collection_loading') %></option>
+          </select>
+          <p id="<%= section_id %>_collection_error" class="dl-error" data-dl-collection-error hidden></p>
+        </div>
+        <div class="form-group">
+          <label for="<%= section_id %>_query"><%= t('plugins.dspace_linking.query') %></label>
+          <input type="search" id="<%= section_id %>_query" class="form-control" data-dl-query autocomplete="off">
+        </div>
+        <button type="button" class="btn btn-sm btn-primary dl-search-btn" data-dl-search><%= t('plugins.dspace_linking.search_button') %></button>
+        <ul class="dl-results" data-dl-results aria-live="polite" aria-label="<%= t('plugins.dspace_linking.search_results') %>"></ul>
+      </div>
+      <% end %>
+    </div>
+    <div class="sr-only" aria-live="polite" data-dl-live></div>
+  </div>
+</section>

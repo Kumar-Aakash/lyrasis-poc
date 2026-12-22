@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dublin_core schema="dc">
+  <dcvalue element="title" qualifier="none">Rao field notebooks, 1962-1968</dcvalue>
+  <dcvalue element="contributor" qualifier="author">Rao, Meera (fictional)</dcvalue>
+  <dcvalue element="date" qualifier="issued">1968</dcvalue>
+  <dcvalue element="language" qualifier="iso">en</dcvalue>
+  <dcvalue element="description" qualifier="abstract">Field notebooks from fictional survey trips.</dcvalue>
+  <dcvalue element="type" qualifier="none">Text</dcvalue>
+</dublin_core>

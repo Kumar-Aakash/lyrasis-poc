@@ -1,0 +1,34 @@
+lyrasis-poc
+Copyright 2026 TechTose Software Solutions Private Limited
+
+Unofficial pre-bid prototype for the Lyrasis CST Interoperability Phase II RFP.
+Fictional data only. Not affiliated with or endorsed by Lyrasis, ArchivesSpace,
+DSpace or VIVO.
+
+Licensing
+---------
+This repository is licensed under the Educational Community License, Version 2.0
+(ECL-2.0), the licence of ArchivesSpace. The full text is in LICENSE.
+
+Exception: everything under c-vivo-spike/ is licensed under the BSD 3-Clause
+License, the licence of VIVO and Vitro, so that code can move into those projects.
+The full text is in c-vivo-spike/LICENSE.
+
+This follows the RFP's intellectual property terms: deliverables are licensed
+under the target project's licence (ArchivesSpace: ECL-2.0; VIVO: BSD 3-Clause).
+
+Third-party material
+--------------------
+plugins/lyrasis_poc_theme/frontend/views/site/_branding.html.erb is adapted from
+the ArchivesSpace 4.2.1 view of the same name (ECL-2.0; Copyright 2012 New York
+University, the Regents of the University of California, the Board of Trustees
+of the University of Illinois; Copyright 2021 New York University, the Regents
+of the University of California).
+
+The Docker images in docker-compose.yml (ArchivesSpace, DSpace, DSpace Angular,
+MySQL, PostgreSQL, Solr, and the nginx, Maven and Eclipse Temurin bases of the two
+local builds) are pulled from their publishers at run time and are not redistributed here. Each carries its own licence.
+
+The optional JavaClient2.0 build profile (mvn -Pjavaclient2) downloads
+org.swordapp:sword2-client 0.9.3 (Apache-2.0) and its dependencies from Maven
+Central; none of them are included in this repository.

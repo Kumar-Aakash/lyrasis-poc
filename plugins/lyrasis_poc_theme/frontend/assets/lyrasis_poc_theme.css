@@ -1,0 +1,65 @@
+/* lyrasis_poc_theme: a light refinement of the ArchivesSpace 4.2 staff interface.
+   Palette drawn from the public DSpace Angular "dspace" theme and VIVO's Tenderfoot theme
+   (read from their public source). Lyrasis brand colours were not available to us, so none
+   are used. No web fonts are loaded. Contrast pairs are checked by scripts/contrast_check.py
+   (results in docs/design.md). Other POC plugins read these tokens with fallbacks. */
+:root {
+  --lp-ink: #1f2933;            /* body text */
+  --lp-ink-muted: #4a5560;      /* secondary text */
+  --lp-text-muted: #4a5560;
+  --lp-primary: #1e6f90;        /* DSpace Angular link and info colour */
+  --lp-primary-dark: #064d68;   /* VIVO Tenderfoot header blue */
+  --lp-primary-soft: #e8f2f6;
+  --lp-link: #1e6f90;
+  --lp-link-hover: #064d68;
+  --lp-accent: #92c642;         /* DSpace Angular success green, used as a stripe only */
+  --lp-slate: #43515f;          /* DSpace Angular primary */
+  --lp-success: #92c642;
+  --lp-success-ink: #2f5a0c;
+  --lp-success-text: #2e6b1f;
+  --lp-success-soft: #eef6e3;
+  --lp-danger: #b42318;
+  --lp-danger-text: #a32b2b;
+  --lp-highlight: #fff9d7;      /* VIVO Tenderfoot highlight */
+  --lp-surface: #ffffff;
+  --lp-surface-raised: #f6f7f4; /* close to VIVO's #f3f3f0 page tone */
+  --lp-border: #d5dbe1;
+  --lp-border-soft: #e8ecef;
+  --lp-focus: #1e6f90;
+  --lp-radius: 6px;
+  --lp-font: "Noto Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body { font-family: var(--lp-font); color: var(--lp-ink); }
+
+/* A thin two-colour stripe across the top instead of a heavy header, so the stock logo keeps
+   its contrast. */
+.global-header { border-top: 4px solid var(--lp-primary-dark); box-shadow: inset 0 4px 0 -2px var(--lp-accent); }
+
+.lp-poc-badge {
+  display: inline-block; margin-left: .75rem; padding: .15rem .6rem; vertical-align: middle;
+  border: 1px solid var(--lp-slate); border-radius: 999px;
+  background: var(--lp-surface); color: var(--lp-slate);
+  font-size: .8rem; font-weight: 600; letter-spacing: .01em; white-space: nowrap;
+}
+
+a { color: var(--lp-link); }
+a:hover { color: var(--lp-link-hover); }
+
+.btn-primary { background-color: var(--lp-primary); border-color: var(--lp-primary); color: #fff; }
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active { background-color: var(--lp-primary-dark); border-color: var(--lp-primary-dark); color: #fff; }
+
+/* WCAG 2.2 2.4.7 and 2.4.13: a visible focus ring with at least 3:1 against white. */
+a:focus-visible, button:focus-visible, .btn:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--lp-focus); outline-offset: 2px; box-shadow: none;
+}
+
+.record-pane h2, .record-pane h3 { color: var(--lp-ink); }
+.repository-header { border-bottom: 1px solid var(--lp-border-soft); }
+.subrecord-form-heading, .panel-heading, .card-header { background-color: var(--lp-surface-raised); }
+.alert-success { background-color: var(--lp-success-soft); border-color: var(--lp-success); color: var(--lp-success-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+}

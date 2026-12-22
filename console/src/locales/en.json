@@ -1,0 +1,117 @@
+{
+  "page_title": "Rao papers interoperability POC",
+  "skip_link": "Skip to main content",
+  "brand": "Rao papers · interoperability POC",
+  "badge": "Unofficial prototype · fictional data",
+  "intro_title": "One collection, three systems",
+  "intro_lead": "This local demo follows the fictional Professor Meera Rao papers from ArchivesSpace to DSpace and on to a VIVO publication deposit. Everything runs in Docker on this computer.",
+  "journey_title": "The demo, step by step",
+  "step": "Step {n}",
+  "open": "Open {name}",
+  "opens_new_tab": "(opens in a new tab)",
+  "journey": [
+    {
+      "package": "A",
+      "title": "Link ArchivesSpace and DSpace records",
+      "body": "On the Rao resource in ArchivesSpace, search DSpace from the DSpace Linking section, link items to each box, and save. Both records then point at each other.",
+      "spec": "TechSpec A1-2 v0.8",
+      "link": "aspace_resource"
+    },
+    {
+      "package": "B",
+      "title": "Deposit a file from ArchivesSpace by SWORD 2.0",
+      "body": "On a Digital Object, upload a file version. It goes to DSpace by SWORD 2.0 and the new DSpace address is saved back on the Digital Object.",
+      "spec": "TechSpec A3-4 v0.12",
+      "link": "aspace_resource"
+    },
+    {
+      "package": "C",
+      "title": "Deposit a VIVO publication with a Java client",
+      "body": "A small Java client sends a paper by Professor Rao (title, authors, date, DOI and the PDF) to DSpace by SWORD 2.0 and prints the Website triples VIVO would store. Run it from this page with the button below.",
+      "spec": "TechSpec V1 v0.6, Epic 0",
+      "link": "dspace_ui"
+    }
+  ],
+  "try_c_title": "Try Package C: send a VIVO paper to DSpace",
+  "try_c_lead": "This button runs the Package C Java client, which stands in for the VIVO deposit dialog. It sends this fictional paper and its PDF to DSpace by SWORD 2.0, then reads the new item back from DSpace.",
+  "try_c_paper": [
+    {
+      "label": "Title",
+      "value": "Tidal marsh field notes, 1971-1979: a reading"
+    },
+    {
+      "label": "Authors",
+      "value": "Rao, Meera (fictional); Okafor, Daniel (fictional)"
+    },
+    {
+      "label": "Date in VIVO",
+      "value": "2024-03-15, shown to the month"
+    },
+    {
+      "label": "File",
+      "value": "rao-tidal-marsh-2024.pdf"
+    }
+  ],
+  "try_c_note": "Each press makes one new item in the local DSpace. Needs make up, make seed and make ui.",
+  "try_c_button": "Send the paper to DSpace",
+  "try_c_running": "Sending the paper to DSpace. This can take up to a minute.",
+  "try_c_done": "Done. DSpace has the new item.",
+  "try_c_failed": "The deposit did not go through.",
+  "try_c_ok_heading": "Deposited in DSpace",
+  "try_c_error_heading": "Deposit failed",
+  "try_c_stored": "What DSpace stored",
+  "try_c_field_title": "Title",
+  "try_c_field_authors": "Authors",
+  "try_c_field_date": "Date",
+  "try_c_field_doi": "DOI",
+  "try_c_field_type": "Type",
+  "try_c_field_handle": "Handle",
+  "try_c_open_item": "Open the new item in DSpace",
+  "try_c_readback_failed": "The item was deposited, but it could not be read back from DSpace: {error}",
+  "try_c_kind": "Reason code: {kind}",
+  "try_c_kinds": {
+    "auth": "Check DSPACE_SERVICE_USER and DSPACE_SERVICE_PASSWORD in .env, then run make seed.",
+    "unreachable": "DSpace did not answer. Check that make up has finished.",
+    "ir-error": "DSpace refused the deposit. Check that make seed has run.",
+    "disabled": "SWORD deposit is switched off for this endpoint.",
+    "rejected-upload": "The demo file was refused. Run make samples, then try again.",
+    "usage": "The runner could not start the client. Check the c-runner logs with make logs."
+  },
+  "try_c_runner_down": "The Package C runner is not running. Run make ui, wait a minute, then try again.",
+  "try_c_output": "Show the Java client output",
+  "try_c_ran": "Ran at {time} in {ms} ms",
+  "systems_title": "Open the systems",
+  "systems": {
+    "aspace_resource": {
+      "name": "ArchivesSpace staff interface",
+      "note": "Rao resource, log in as admin"
+    },
+    "aspace_public": {
+      "name": "ArchivesSpace public interface",
+      "note": "Published Digital Objects"
+    },
+    "dspace_ui": {
+      "name": "DSpace Angular interface",
+      "note": "Needs make ui"
+    },
+    "dspace_rest": {
+      "name": "DSpace REST API",
+      "note": "HAL browser and SWORD"
+    }
+  },
+  "results_title": "Latest acceptance run",
+  "results_lead": "Read from docs/scorecard.json, which the verify scripts write after each live run on this computer.",
+  "results_none": "No results yet. Run make verify, then reload this page.",
+  "results_error": "The results file could not be read.",
+  "package_heading": "Package {package}: {spec}",
+  "ran_at": "Ran at {time} on {machine}",
+  "col_scenario": "Scenario",
+  "col_title": "What it checks",
+  "col_result": "Result",
+  "col_time": "Time (ms)",
+  "status_pass": "Pass",
+  "status_fail": "Fail",
+  "status_skip": "Skipped",
+  "summary": "{passed} of {total} passed",
+  "footer": "Unofficial pre-bid prototype by TechTose. Fictional data. Not affiliated with or endorsed by Lyrasis, ArchivesSpace, DSpace or VIVO."
+}

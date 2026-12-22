@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dublin_core schema="dc">
+  <dcvalue element="title" qualifier="none">Rao letters, 1970-1985</dcvalue>
+  <dcvalue element="contributor" qualifier="author">Rao, Meera (fictional)</dcvalue>
+  <dcvalue element="date" qualifier="issued">1985</dcvalue>
+  <dcvalue element="language" qualifier="iso">en</dcvalue>
+  <dcvalue element="description" qualifier="abstract">Letters exchanged by the fictional Professor Meera Rao with colleagues.</dcvalue>
+  <dcvalue element="type" qualifier="none">Text</dcvalue>
+</dublin_core>

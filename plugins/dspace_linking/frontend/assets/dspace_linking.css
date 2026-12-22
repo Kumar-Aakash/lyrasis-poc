@@ -1,0 +1,50 @@
+/* DSpace Linking section. Colours come from the lyrasis_poc_theme tokens when that
+   plugin is enabled, with safe fallbacks. Contrast checked to WCAG 2.2 AA (see design.md). */
+.dl-section { margin-top: 1.5rem; border: 1px solid var(--lp-border, #d5dbe1); border-radius: 8px;
+  background: var(--lp-surface, #fff); }
+.dl-section .dl-heading { margin: 0; padding: .75rem 1rem; font-size: 1.05rem; font-weight: 700;
+  color: var(--lp-ink, #1f2933); border-bottom: 1px solid var(--lp-border, #d5dbe1);
+  border-left: 4px solid var(--lp-primary, #1e6f90); border-radius: 8px 8px 0 0; background: var(--lp-surface-raised, #f6f7f4); }
+.dl-section .dl-body { padding: 1rem; }
+.dl-section .dl-intro { margin: 0 0 .75rem; }
+.dl-intro, .dl-hint { color: var(--lp-ink-muted, #4a5560); font-size: .9rem; }
+.dl-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1rem; }
+@media (max-width: 900px) { .dl-grid { grid-template-columns: 1fr; } }
+.dl-panel { border: 1px solid var(--lp-border, #d5dbe1); border-radius: 6px; padding: .75rem; background: #fff; }
+.dl-panel-title { font-size: .95rem; font-weight: 700; margin: 0 0 .5rem; color: var(--lp-primary-dark, #064d68); }
+.dl-rows { list-style: none; margin: 0; padding: 0; }
+.dl-row { padding: .5rem 0; border-bottom: 1px solid var(--lp-border-soft, #e8ecef); }
+.dl-row:last-child { border-bottom: 0; }
+.dl-row-label { display: flex; gap: .5rem; align-items: center; font-weight: 600; margin-bottom: .25rem; color: var(--lp-ink, #1f2933); }
+.dl-badge { font-size: .75rem; font-weight: 600; padding: .1rem .45rem; border-radius: 999px;
+  background: var(--lp-success-soft, #eef6e3); color: var(--lp-success-ink, #2f5a0c); border: 1px solid var(--lp-success, #92c642); }
+.dl-drop { position: relative; border-radius: 6px; }
+.dl-drop--over { outline: 2px dashed var(--lp-primary, #1e6f90); outline-offset: 2px; background: var(--lp-primary-soft, #e8f2f6); }
+.dl-row--rejected .dl-drop { outline: 2px solid var(--lp-danger, #b42318); outline-offset: 2px; }
+.dl-input { min-height: 38px; }
+.dl-token { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 38px;
+  padding: .3rem .3rem .3rem .65rem; border: 1px solid var(--lp-primary, #1e6f90); border-radius: 6px; background: var(--lp-primary-soft, #e8f2f6);
+  color: var(--lp-ink, #1f2933); }
+.dl-token[hidden], .dl-input[hidden], .dl-listbox[hidden] { display: none !important; }
+.dl-clear { min-width: 32px; min-height: 32px; border: 0; border-radius: 4px; background: transparent; font-size: 1.25rem; line-height: 1;
+  color: var(--lp-ink, #1f2933); cursor: pointer; }
+.dl-clear:hover { background: rgba(0, 0, 0, .08); }
+.dl-listbox { position: absolute; z-index: 1050; left: 0; right: 0; margin: 2px 0 0; padding: .25rem 0; list-style: none; max-height: 18rem; overflow: auto;
+  background: #fff; border: 1px solid var(--lp-border, #d5dbe1); border-radius: 6px; box-shadow: 0 8px 24px rgba(16, 24, 40, .12); }
+.dl-option { padding: .45rem .75rem; cursor: pointer; display: flex; flex-direction: column; }
+.dl-option[aria-selected="true"], .dl-option:hover { background: var(--lp-primary-soft, #e8f2f6); }
+.dl-option--empty { color: var(--lp-ink-muted, #4a5560); cursor: default; }
+.dl-option-title { font-weight: 600; color: var(--lp-ink, #1f2933); }
+.dl-option-meta { font-size: .8rem; color: var(--lp-ink-muted, #4a5560); }
+.dl-required { color: var(--lp-danger, #b42318); }
+.dl-error { color: var(--lp-danger, #b42318); font-size: .85rem; margin: .25rem 0 0; }
+.dl-results { list-style: none; margin: .75rem 0 0; padding: 0; }
+.dl-result { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding: .5rem; margin-bottom: .4rem;
+  border: 1px solid var(--lp-border, #d5dbe1); border-left: 4px solid var(--lp-success, #92c642); border-radius: 6px; background: #fff; cursor: grab; }
+.dl-result--empty { border-left-color: var(--lp-border, #d5dbe1); cursor: default; color: var(--lp-ink-muted, #4a5560); }
+.dl-result-text { display: flex; flex-direction: column; min-width: 12rem; flex: 1; }
+.dl-linkto { display: flex; gap: .35rem; align-items: center; }
+.dl-linkto select { max-width: 14rem; }
+.dl-section :focus-visible { outline: 3px solid var(--lp-focus, #1e6f90); outline-offset: 2px; }
+.dl-section .btn { min-height: 32px; }
+@media (prefers-reduced-motion: reduce) { .dl-section * { transition: none !important; } }

@@ -1,0 +1,207 @@
+{
+  "generated": "2026-12-22T15:52:09Z",
+  "packages": [
+    {
+      "package": "A",
+      "spec": "TechSpec A1-2 v0.8 (bidirectional linking)",
+      "kind": "live",
+      "ran_at": "2026-12-22T15:51:05Z",
+      "machine": "Linux x86_64",
+      "results": [
+        {
+          "scenario": "BS-02",
+          "title": "DSpace Linking lists each immediate child and loads collections",
+          "status": "pass",
+          "detail": "Box 4 shows 3 child rows; resource shows 5; 2 collections labelled \"Community: Collection\"",
+          "ms": 4349
+        },
+        {
+          "scenario": "BS-04",
+          "title": "Typeahead searches DSpace items from a child input",
+          "status": "pass",
+          "detail": "typeahead 'notebooks' -> Rao field notebooks, 1962-1968 (123456789/14)",
+          "ms": 272
+        },
+        {
+          "scenario": "BS-07",
+          "title": "Search runs inside the chosen collection",
+          "status": "pass",
+          "detail": "5 photograph items in scope; 0 letters (they live in the other collection)",
+          "ms": 630
+        },
+        {
+          "scenario": "ES-02",
+          "title": "Search with no results returns an empty list and writes nothing",
+          "status": "pass",
+          "detail": "",
+          "ms": 177
+        },
+        {
+          "scenario": "ES-03",
+          "title": "Collection search without a collection is refused before calling DSpace",
+          "status": "pass",
+          "detail": "HTTP 422, no DSpace call",
+          "ms": 29
+        },
+        {
+          "scenario": "BS-03",
+          "title": "Save with no provisional links is a no-op",
+          "status": "pass",
+          "detail": "saved Box 4 with no links; digital objects stayed at 0",
+          "ms": 2162
+        },
+        {
+          "scenario": "BS-09",
+          "title": "Save finds or creates the Digital Object, links the child and writes back to DSpace",
+          "status": "pass",
+          "detail": "/repositories/2/archival_objects/5 -> /repositories/2/digital_objects/1 (identifier http://localhost:4000/handle/123456789/14); DSpace dc.identifier.uri has http://localhost:8082/repositories/2/digital_objects/1. Flash: DSpace links: 1 of 1 saved, 1 new digital object(s).",
+          "ms": 3148
+        },
+        {
+          "scenario": "ES-07",
+          "title": "Same DSpace item on two children gives one Digital Object",
+          "status": "pass",
+          "detail": "two children share /repositories/2/digital_objects/2; DSpace holds the URI once",
+          "ms": 3013
+        },
+        {
+          "scenario": "ES-06",
+          "title": "keeps ArchivesSpace link when DSpace PATCH fails",
+          "status": "pass",
+          "detail": "DSpace PATCH refused (service account removed from collection admins for this test); AS kept /repositories/2/digital_objects/3 on Box 5; warning shown: \"DSpace was not updated for item 3d04056c-5409-44c8-8123-80d2ba9494db (DSpace PATCH answered HTTP 403). The ArchivesSpace\u2026\"",
+          "ms": 2767
+        }
+      ]
+    },
+    {
+      "package": "B",
+      "spec": "TechSpec A3-4 v0.12 (SWORD deposit, Mode A)",
+      "kind": "live",
+      "ran_at": "2026-12-22T15:51:16Z",
+      "machine": "Linux x86_64",
+      "results": [
+        {
+          "scenario": "BS01",
+          "title": "Service Document validated with the configured account (config.rb, see gap note)",
+          "status": "pass",
+          "detail": "Service Document read with the service account: 2 collections; picker accept=\"application/pdf,image/jpeg,image/png,image/tiff,application/zip,text/plain,.pdf,.jpg,.jpeg,.png,.tif,.tiff,.zip,.txt\"",
+          "ms": 454
+        },
+        {
+          "scenario": "BS04",
+          "title": "Upload File Version is wired into the Create Digital Object form opened from an AO",
+          "status": "pass",
+          "detail": "host edit page loads the plugin; the inline Create Digital Object form has the File Versions section the script targets",
+          "ms": 1386
+        },
+        {
+          "scenario": "BS04",
+          "title": "Deposits one file by SWORD 2.0 and returns the public item URL",
+          "status": "pass",
+          "detail": "deposited to Photographs and Field Media; DSpace item http://localhost:4000/handle/123456789/24 has dc.title, dc.contributor.author and dc.identifier = the ArchivesSpace PUI URL",
+          "ms": 2706
+        },
+        {
+          "scenario": "BS04",
+          "title": "Create and Link saves the Digital Object with Identifier and File Version",
+          "status": "pass",
+          "detail": "Digital Object /repositories/2/digital_objects/4 has Identifier and File Version = http://localhost:4000/handle/123456789/24, linked to Coastal wetlands photographs",
+          "ms": 2764
+        },
+        {
+          "scenario": "ES02",
+          "title": "Endpoint HTTP error: plain message, retry offered, nothing created",
+          "status": "pass",
+          "detail": "DSpace said 404; user sees: \"The repository did not accept the file (HTTP 404). No File Version was added. You can try again.\"; retry offered; no item created",
+          "ms": 282
+        },
+        {
+          "scenario": "ES03",
+          "title": "Auth failure: spec message, no deposit, password never logged",
+          "status": "pass",
+          "detail": "service account switched off in DSpace; user sees the spec message; password not in the ArchivesSpace log (last 10 min)",
+          "ms": 433
+        },
+        {
+          "scenario": "ES04",
+          "title": "Host record without a title is blocked before deposit",
+          "status": "pass",
+          "detail": "untitled record blocked before any SWORD call: \"This record has no title, which the deposit needs as its Dublin Core title. Add a title to the record, save it, then try again.\"",
+          "ms": 365
+        }
+      ]
+    },
+    {
+      "package": "C",
+      "spec": "TechSpec V1 v0.6 (VIVO SWORD deposit, Epic 0 spike)",
+      "kind": "live",
+      "ran_at": "2026-12-22T15:52:09Z",
+      "machine": "Linux x86_64",
+      "results": [
+        {
+          "scenario": "BS01",
+          "title": "Service Document read and collections listed",
+          "status": "pass",
+          "detail": "Service Document read; 2 collections listed with accept and packaging",
+          "ms": 778
+        },
+        {
+          "scenario": "BS03",
+          "title": "PDF deposit with Dublin Core from the publication; Website triples printed",
+          "status": "pass",
+          "detail": "http://localhost:4000/handle/123456789/25: title, 2 authors, date 2024-03, DOI, abstract, type and the PDF are in DSpace; Website triples printed; audit line logged",
+          "ms": 1456
+        },
+        {
+          "scenario": "BS03",
+          "title": "METS ZIP deposit passed through unmodified",
+          "status": "pass",
+          "detail": "http://localhost:4000/handle/123456789/26: DSpace read the title from the METS MODS, not from VIVO; PDF unpacked into ORIGINAL",
+          "ms": 1318
+        },
+        {
+          "scenario": "ES01",
+          "title": "disabled endpoint offers no deposit",
+          "status": "pass",
+          "detail": "switched-off endpoint refuses before any request (exit 3)",
+          "ms": 554
+        },
+        {
+          "scenario": "ES02",
+          "title": "IR error shown with status; full body in audit log",
+          "status": "pass",
+          "detail": "ZIP without mets.xml: DSpace answered HTTP 500; message shown, body kept in the audit line, no item left",
+          "ms": 834
+        },
+        {
+          "scenario": "ES03",
+          "title": "authentication failure message; no password logged",
+          "status": "pass",
+          "detail": "wrong password: exact spec message; neither password appears in the output or log",
+          "ms": 678
+        },
+        {
+          "scenario": "ES04",
+          "title": "unsupported upload refused with accepted types",
+          "status": "pass",
+          "detail": "file named .pdf but starting MZ is refused by content, accepted types named",
+          "ms": 603
+        },
+        {
+          "scenario": "Epic 0",
+          "title": "JavaClient2.0 deposit against the local DSpace",
+          "status": "pass",
+          "detail": "JavaClient2.0 0.9.3 three-step deposit works: http://localhost:4000/handle/123456789/27",
+          "ms": 1139
+        },
+        {
+          "scenario": "Epic 0",
+          "title": "JavaClient2.0 multipart sample from the spec",
+          "status": "pass",
+          "detail": "spec sample (EntryPart + file in one multipart POST) refused by DSpace 9.5 with HTTP 405",
+          "ms": 412
+        }
+      ]
+    }
+  ]
+}

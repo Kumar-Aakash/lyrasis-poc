@@ -1,0 +1,3 @@
+<% prefix = AppConfig[:frontend_proxy_prefix].to_s.sub(%r{/*\z}, '/') %>
+<link href="<%= prefix %>assets/dspace_linking.css" media="all" rel="stylesheet" type="text/css">
+<script src="<%= prefix %>assets/dspace_linking.js" defer></script>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fictional structure for the local POC. Not real people or institutions. -->
+<import_structure>
+  <community>
+    <name>Rao Family Papers (fictional)</name>
+    <description>Fictional demo content for the TechTose pre-bid prototype. Not a real collection.</description>
+    <collection>
+      <name>Correspondence and Writings</name>
+      <description>Fictional letters, manuscripts and lecture notes.</description>
+    </collection>
+    <collection>
+      <name>Photographs and Field Media</name>
+      <description>Fictional photographs, field notebooks and recordings.</description>
+    </collection>
+  </community>
+</import_structure>

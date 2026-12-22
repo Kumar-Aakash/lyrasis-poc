@@ -1,0 +1,39 @@
+en:
+  plugins:
+    dspace_linking:
+      section: DSpace Linking
+      section_title: "%{name} Linking"
+      intro: "Link these child records to items in %{name}. Nothing is saved until you save this record."
+      new_links: New DSpace Links
+      no_children: This record has no child archival objects to link.
+      placeholder: Type to search available records..
+      hint: "Type to search, or drag a search result onto a row. Keyboard: use the Link to menu on a result."
+      has_digital_object: Has digital object
+      clear_for: "Clear DSpace link for %{title}"
+      results_for: "DSpace results for %{title}"
+      search_title: "%{name} Search"
+      collection: Collection
+      collection_loading: Loading collections…
+      query: Query
+      search_button: Search
+      search_results: DSpace search results
+      messages:
+        summary: "DSpace links: %{succeeded} of %{total} saved, %{created} new digital object(s)."
+        aborted: "DSpace links were not saved: %{reason}. Nothing was changed in ArchivesSpace for these links."
+        collection_required: Choose a collection before searching.
+        auth_failed: DSpace rejected the service account. Ask an administrator to check the DSpace settings.
+        dspace_unavailable: DSpace could not be reached. Try again later.
+      js:
+        choose_collection: "Choose a collection"
+        collection_required: "Choose a collection before searching."
+        no_results: "No matching items."
+        searching: "Searching…"
+        selected: "Linked %{title} to %{row}. Save the record to keep it."
+        cleared: "Cleared the link for %{row}."
+        rejected: "%{row} already has a link. Clear it first."
+        link_to: "Link to"
+        link_button: "Link"
+        choose_row: "Choose a row"
+        drag_hint: "Drag onto a row, or use Link to"
+        results_count: "%{count} result(s)."
+        error: "DSpace search failed."

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dublin_core schema="dc">
+  <dcvalue element="title" qualifier="none">Rao student theses supervised</dcvalue>
+  <dcvalue element="contributor" qualifier="author">Rao, Meera (fictional)</dcvalue>
+  <dcvalue element="date" qualifier="issued">1997</dcvalue>
+  <dcvalue element="language" qualifier="iso">en</dcvalue>
+  <dcvalue element="description" qualifier="abstract">List of supervised theses, fictional.</dcvalue>
+  <dcvalue element="type" qualifier="none">Text</dcvalue>
+</dublin_core>

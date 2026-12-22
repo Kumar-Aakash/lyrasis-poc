@@ -1,0 +1,8 @@
+<%# SWORD Deposit (A3-4, Mode A). Strings come from the locale file; the script only
+    acts inside the Create Digital Object modal opened from a Resource or AO. %>
+<link rel="stylesheet" href="<%= AppConfig[:frontend_proxy_prefix] %>assets/sword_deposit.css">
+<script type="application/json" id="sword-deposit-config"><%= raw({
+  'base' => "#{AppConfig[:frontend_proxy_prefix]}plugins/sword_deposit",
+  'i18n' => I18n.t('plugins.sword_deposit.js')
+}.to_json.gsub('</', '<\/')) %></script>
+<script src="<%= AppConfig[:frontend_proxy_prefix] %>assets/sword_deposit.js" defer></script>

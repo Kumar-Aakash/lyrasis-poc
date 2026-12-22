@@ -1,0 +1,12 @@
+# secrets
+.env
+# Lyrasis TechSpec PDFs, if kept locally for reference, stay out of the repo (not ours to republish)
+docs/specs/
+# build and tool output
+c-vivo-spike/target/
+console/node_modules/
+console/dist/
+console/.angular/
+**/__pycache__/
+*.log
+.DS_Store

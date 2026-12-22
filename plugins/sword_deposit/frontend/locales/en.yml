@@ -1,0 +1,30 @@
+en:
+  plugins:
+    sword_deposit:
+      messages:
+        not_configured: "SWORD deposit is not configured for this repository. Contact your administrator."
+        auth_failed: "Authentication failed. Your SWORD credentials may be expired or incorrect. Contact your administrator."
+        unavailable: "The repository could not be reached. Try again in a few minutes."
+        deposit_failed: "The repository did not accept the file (HTTP %{status}). No File Version was added. You can try again."
+        missing_title: "This record has no title, which the deposit needs as its Dublin Core title. Add a title to the record, save it, then try again."
+        too_large: "The file is larger than the %{max} MB limit."
+        unsupported_format: "This type of file is not accepted for deposit."
+        collection_required: "Choose a collection to deposit into."
+        bad_collection: "That collection is not on the configured repository."
+        no_file: "No file was sent."
+        bad_host: "This form is not attached to a Resource or Archival Object in the current repository."
+        bad_request: "The deposit request was not valid."
+      js:
+        button: "Upload File Version"
+        button_busy: "Uploading…"
+        collection_label: "Deposit to collection"
+        collection_placeholder: "Choose a collection"
+        file_label: "File to deposit"
+        not_configured_tooltip: "SWORD deposit is not configured for this repository."
+        checking: "Checking the deposit service…"
+        uploading: "Depositing %{file}…"
+        success: "Deposited %{file}. The Identifier and a File Version now point to %{url}. Add a Title if it is empty, then select Create and Link to save the Digital Object."
+        retry: "Try again"
+        too_large: "The file is larger than the %{max} MB limit."
+        collection_required: "Choose a collection to deposit into."
+        network_error: "The deposit request did not reach ArchivesSpace. Try again."

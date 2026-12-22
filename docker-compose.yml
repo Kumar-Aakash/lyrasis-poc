@@ -1,0 +1,210 @@
+# Lyrasis CST Interoperability Phase II - local proof of concept
+# Unofficial pre-bid prototype by TechTose. Fictional data. LOCAL DOCKER ONLY.
+#
+#   make up        start DSpace 9.5 backend + ArchivesSpace 4.2.1 (with both plugins mounted)
+#   make seed      load the fictional "Professor Rao papers" into both systems
+#   make ui        also start the DSpace Angular UI (port 4000) and the POC console (port 4300)
+#
+# Ports on your machine (all bound to 127.0.0.1 only):
+#   8080  DSpace REST + SWORD v2      http://localhost:8080/server
+#   4000  DSpace Angular UI (optional, `make ui`)
+#   8081  ArchivesSpace staff UI      http://localhost:8081
+#   8082  ArchivesSpace public UI     http://localhost:8082
+#   8089  ArchivesSpace REST API      http://localhost:8089
+#   4300  POC console (optional, `make ui`)
+#   The Package C runner (`make ui`) has no port of its own; the console reaches it.
+
+name: lyrasis-poc
+
+x-logging: &logging
+  driver: json-file
+  options: { max-file: "3", max-size: "10m" }
+
+networks:
+  lyrasis:
+    ipam:
+      config:
+        # Fixed subnet so DSpace can trust requests coming from the other containers.
+        - subnet: 172.23.0.0/16
+
+volumes:
+  dspace_assetstore:
+  dspace_pgdata:
+  dspace_solr:
+  aspace_data:
+  aspace_mysql:
+  aspace_solr:
+
+services:
+  # ---------------------------------------------------------------- DSpace 9.5
+  dspacedb:
+    image: postgres:15
+    logging: *logging
+    environment:
+      PGDATA: /pgdata
+      POSTGRES_DB: dspace
+      POSTGRES_USER: dspace
+      POSTGRES_PASSWORD: ${DSPACE_DB_PASSWORD:?run make env first}
+    volumes: [dspace_pgdata:/pgdata]
+    networks: [lyrasis]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dspace"]
+      interval: 5s
+      retries: 30
+
+  dspacesolr:
+    image: dspace/dspace-solr:${DSPACE_VER:-dspace-9.5}
+    logging: *logging
+    user: root
+    working_dir: /var/solr/data
+    volumes: [dspace_solr:/var/solr/data]
+    networks: [lyrasis]
+    # Same core bootstrap as DSpace's own docker-compose.yml at the dspace-9.5 tag.
+    entrypoint:
+      - /bin/bash
+      - -c
+      - |
+        init-var-solr
+        for core in authority oai search statistics qaevent suggestion; do
+          precreate-core $$core /opt/solr/server/solr/configsets/$$core
+          cp -r /opt/solr/server/solr/configsets/$$core/* $$core
+        done
+        chown -R solr:solr /var/solr
+        runuser -u solr -- solr-foreground
+
+  dspace:
+    image: dspace/dspace:${DSPACE_VER:-dspace-9.5}
+    logging: *logging
+    depends_on:
+      dspacedb: { condition: service_healthy }
+      dspacesolr: { condition: service_started }
+    environment:
+      # __P__ => "."  and  __D__ => "-"  (DSpace's env-var override syntax)
+      dspace__P__name: "Rao Demo Repository (fictional)"
+      dspace__P__server__P__url: http://localhost:8080/server
+      dspace__P__ui__P__url: http://localhost:4000
+      dspace__P__server__P__ssr__P__url: http://dspace:8080/server
+      db__P__url: jdbc:postgresql://dspacedb:5432/dspace
+      db__P__password: ${DSPACE_DB_PASSWORD}
+      solr__P__server: http://dspacesolr:8983/solr
+      proxies__P__trusted__P__ipranges: 172.23.0
+      # SWORD v2 server on (Packages B and C deposit through it)
+      swordv2__D__server__P__enabled: "true"
+      # Let the optional console call the REST API from the browser
+      rest__P__cors__P__allowed__D__origins: http://localhost:4000, http://localhost:4300, http://127.0.0.1:4300
+      JAVA_OPTS: -Xmx1500m
+      LOGGING_CONFIG: /dspace/config/log4j2-container.xml
+    ports: ["127.0.0.1:8080:8080"]
+    volumes:
+      - dspace_assetstore:/dspace/assetstore
+      - ./infra/dspace/seed:/seed:ro
+    networks:
+      lyrasis:
+        ipv4_address: 172.23.0.10
+    entrypoint:
+      - /bin/bash
+      - -c
+      - |
+        while (!</dev/tcp/dspacedb/5432) > /dev/null 2>&1; do sleep 1; done
+        /dspace/bin/dspace database migrate
+        java $$JAVA_OPTS -jar /dspace/webapps/server-boot.jar
+
+  dspace-angular:
+    image: dspace/dspace-angular:${DSPACE_UI_VER:-dspace-9.5-dist}
+    logging: *logging
+    profiles: [ui]
+    depends_on: [dspace]
+    environment:
+      DSPACE_UI_SSL: "false"
+      DSPACE_UI_HOST: 0.0.0.0
+      DSPACE_UI_PORT: "4000"
+      DSPACE_UI_NAMESPACE: /
+      DSPACE_REST_SSL: "false"
+      DSPACE_REST_HOST: localhost
+      DSPACE_REST_PORT: "8080"
+      DSPACE_REST_NAMESPACE: /server
+      DSPACE_REST_SSRBASEURL: http://dspace:8080/server
+    ports: ["127.0.0.1:4000:4000"]
+    networks: [lyrasis]
+
+  # ------------------------------------------------------ ArchivesSpace 4.2.1
+  aspacedb:
+    image: mysql:8.0
+    logging: *logging
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --innodb_buffer_pool_size=256M --log_bin_trust_function_creators=1
+    environment:
+      MYSQL_ROOT_PASSWORD: ${ASPACE_DB_ROOT_PASSWORD:?run make env first}
+      MYSQL_DATABASE: archivesspace
+      MYSQL_USER: as
+      MYSQL_PASSWORD: ${ASPACE_DB_PASSWORD}
+    volumes: [aspace_mysql:/var/lib/mysql]
+    networks: [lyrasis]
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      retries: 60
+
+  aspacesolr:
+    image: archivesspace/solr:${ASPACE_VER:-4.2.1}
+    logging: *logging
+    command: [solr-precreate, archivesspace, /opt/solr/server/solr/configsets/archivesspace]
+    volumes: [aspace_solr:/var/solr]
+    networks: [lyrasis]
+
+  archivesspace:
+    image: archivesspace/archivesspace:${ASPACE_VER:-4.2.1}
+    logging: *logging
+    depends_on:
+      aspacedb: { condition: service_healthy }
+      aspacesolr: { condition: service_started }
+    environment:
+      ASPACE_DB_MIGRATE: "true"
+      ASPACE_JAVA_XMX: -Xmx2048m
+      ASPACE_DB_PASSWORD: ${ASPACE_DB_PASSWORD}
+      # Read by infra/archivesspace/config/config.rb (server-side only, never sent to the browser)
+      DSPACE_BASE_URL: http://dspace:8080/server
+      DSPACE_PUBLIC_SERVER_URL: http://localhost:8080/server
+      DSPACE_UI_URL: http://localhost:4000
+      DSPACE_SERVICE_USER: ${DSPACE_SERVICE_USER}
+      DSPACE_SERVICE_PASSWORD: ${DSPACE_SERVICE_PASSWORD}
+      SWORD_SERVICE_DOCUMENT_URL: http://dspace:8080/server/swordv2/servicedocument
+    ports:
+      - "127.0.0.1:8081:8080"   # staff UI
+      - "127.0.0.1:8082:8081"   # public UI
+      - "127.0.0.1:8089:8089"   # REST API
+    volumes:
+      - aspace_data:/archivesspace/data
+      - ./infra/archivesspace/config/config.rb:/archivesspace/config/config.rb:ro
+      - ./plugins/dspace_linking:/archivesspace/plugins/dspace_linking:ro
+      - ./plugins/sword_deposit:/archivesspace/plugins/sword_deposit:ro
+      - ./plugins/lyrasis_poc_theme:/archivesspace/plugins/lyrasis_poc_theme:ro
+    networks: [lyrasis]
+
+  # ------------------------------------------------------------- POC console
+  # Package C runner: the c-vivo-spike Java client behind a small HTTP endpoint for the
+  # console's "Send the paper to DSpace" button. DSpace writes its own links as
+  # localhost:8080, so inside this container 127.0.0.1:8080 is forwarded to dspace:8080 and
+  # the client works exactly as on the command line. The console calls it at c-runner:8090.
+  # No port on your machine.
+  c-runner:
+    build: ./c-vivo-spike
+    logging: *logging
+    profiles: [ui]
+    depends_on: [dspace]
+    environment:
+      DSPACE_SERVICE_USER: ${DSPACE_SERVICE_USER}
+      DSPACE_SERVICE_PASSWORD: ${DSPACE_SERVICE_PASSWORD}
+      CONSOLE_FORWARD: dspace:8080
+      CONSOLE_DEMO_FILE: /samples/rao-tidal-marsh-2024.pdf
+    volumes:
+      - ./sample-data:/samples:ro
+    networks: [lyrasis]
+
+  console:
+    build: ./console
+    logging: *logging
+    profiles: [ui]
+    ports: ["127.0.0.1:4300:80"]
+    volumes:
+      - ./docs/scorecard.json:/usr/share/nginx/html/assets/scorecard.json:ro
+    networks: [lyrasis]

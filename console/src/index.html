@@ -1,0 +1,59 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: ECL-2.0 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="page_title"></title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip_link"></a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <p class="brand"><span class="brand-mark" aria-hidden="true"></span><span data-i18n="brand"></span></p>
+      <p class="badge" data-i18n="badge"></p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <section class="intro" aria-labelledby="intro-title">
+      <h1 id="intro-title" data-i18n="intro_title"></h1>
+      <p class="lead" data-i18n="intro_lead"></p>
+    </section>
+
+    <section aria-labelledby="journey-title">
+      <h2 id="journey-title" data-i18n="journey_title"></h2>
+      <ol class="journey" id="journey"></ol>
+    </section>
+
+    <section aria-labelledby="try-c-title">
+      <h2 id="try-c-title" data-i18n="try_c_title"></h2>
+      <div class="card try-c">
+        <p data-i18n="try_c_lead"></p>
+        <dl class="facts" id="try-c-paper"></dl>
+        <p class="muted" data-i18n="try_c_note"></p>
+        <button type="button" class="btn" id="try-c-button" data-i18n="try_c_button"></button>
+        <p class="try-c-status" id="try-c-status" role="status" aria-live="polite"></p>
+        <div id="try-c-result"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="systems-title">
+      <h2 id="systems-title" data-i18n="systems_title"></h2>
+      <ul class="systems" id="systems"></ul>
+    </section>
+
+    <section aria-labelledby="results-title">
+      <h2 id="results-title" data-i18n="results_title"></h2>
+      <p class="muted" data-i18n="results_lead"></p>
+      <div id="results" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><p data-i18n="footer"></p></div>
+  </footer>
+</body>
+</html>

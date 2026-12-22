@@ -1,0 +1,15 @@
+/* SWORD Deposit. Colours come from the --lp-* tokens set by lyrasis_poc_theme, with
+   fallbacks so the plugin also works on its own. */
+.sword-deposit-btn { margin-left: auto; margin-right: .5rem; min-height: 32px; }
+.sword-deposit-btn[aria-disabled="true"] { opacity: .6; cursor: not-allowed; }
+.sword-deposit-btn:focus-visible,
+.sword-deposit-panel select:focus-visible { outline: 3px solid var(--lp-focus, #1e6f90); outline-offset: 2px; }
+.sword-deposit-btn + .btn.ml-auto { margin-left: 0 !important; }
+.sword-deposit-panel { margin: .25rem 0 .75rem; }
+.sword-deposit-collection { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin-bottom: .25rem; }
+.sword-deposit-collection label { margin: 0; font-weight: 600; }
+.sword-deposit-collection select { width: auto; min-width: 16rem; min-height: 32px; }
+.sword-deposit-msg { margin: .25rem 0; font-size: .9rem; color: var(--lp-text-muted, #4a5560); }
+.sword-deposit-msg:empty { display: none; }
+.sword-deposit-ok { color: var(--lp-success-text, #2e6b1f); }
+.sword-deposit-error { color: var(--lp-danger-text, #a32b2b); font-weight: 600; }
