@@ -23,6 +23,12 @@ does not cover is marked NOT IN POC with the reason.
 
 ## See it without running it
 
+- **Explainer video** (2:32, with voiceover and captions): [docs/videos/00-poc-explainer.mp4](docs/videos/00-poc-explainer.mp4).
+  The whole POC in one short overview: Packages A, B and C, the live test results and the
+  upstream contributions.
+
+  [![POC explainer video: Packages A, B and C on one collection, one machine](docs/videos/00-poc-explainer-poster.png)](docs/videos/00-poc-explainer.mp4)
+
 - **Demo videos** (about 9 minutes in total, no voiceover): [docs/videos/](docs/videos/README.md).
   With five minutes to spare, watch
   [06 Package A](docs/videos/06-package-a-linking.mp4),

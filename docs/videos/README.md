@@ -4,6 +4,11 @@ Screen recordings of the POC running on a fresh local Docker stack, recorded on 
 Unofficial prototype, fictional data (Professor Meera Rao and her papers are made up). There is
 no voiceover: each clip opens with a title card and has a caption bar naming each step.
 
+**Start here:** [00-poc-explainer.mp4](00-poc-explainer.mp4) (2:32, 1920x1080, 32 MB) is a short
+infographic overview of the whole POC, with chapters for Packages A, B and C, the live test
+results and the upstream contributions. It has a synthetic voiceover with captions and generated
+background music. The clips below show each step as a full screen recording.
+
 Watch them in this order. Together they follow [docs/demo-script.md](../demo-script.md).
 
 | # | Clip | Length | What it shows |
